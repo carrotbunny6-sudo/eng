@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: Colorful Sensory Worksheet</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Comic+Neue:wght@400;700&display=swap');
+
+    :root {
+        --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        --primary-color: #FF6B6B;
+        --secondary-color: #4ECDC4;
+        --accent-color: #FFE66D;
+        --text-color: #2d3436;
+        --success: #2ecc71;
+        --error: #ff7675;
+        --font-main: 'Comic Neue', sans-serif;
+        --font-fun: 'Fredoka', sans-serif;
+    }
+
+    body {
+        font-family: var(--font-main);
+        background: var(--bg-gradient);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        min-height: 100vh;
+    }
+
+    /* --- LAYOUT CONTAINERS --- */
+    .page-container {
+        background: white;
+        width: 100%;
+        max-width: 800px;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        border: 4px solid #fff;
+    }
+
+    .sidebar {
+        flex: 0 0 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: sticky;
+        top: 20px;
+        height: fit-content;
+    }
+
+    /* --- HEADERS --- */
+    h2 {
+        font-family: var(--font-fun);
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+        background: #f7f9fc;
+        padding: 10px;
+        border-radius: 15px;
+        border: 2px dashed #dfe6e9;
+    }
+
+    .letter-badge {
+        background: var(--primary-color);
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 2px 2px 0 var(--text-color);
+    }
+
+    .score {
+        margin-left: auto;
+        border: 2px solid var(--text-color);
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-weight: bold;
+        background: #fff;
+    }
+
+    /* --- SECTION C: SNOWGLOBES --- */
+    .section-c {
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .globe-card {
+        width: 45%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+    }
+
+    .globe-arch {
+        width: 100%;
+        height: 200px;
+        border: 4px dashed var(--secondary-color);
+        border-bottom: none;
+        border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 10px;
+        background: linear-gradient(to bottom, #e0f7fa, #fff);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .globe-img {
+        width: 80%;
+        height: auto;
+        max-height: 140px;
+        z-index: 1;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .globe-img:hover { transform: scale(1.05); }
+
+    .clue-text {
+        position: absolute;
+        bottom: 10px;
+        font-family: var(--font-fun);
+        font-size: 2rem;
+        letter-spacing: 15px;
+        color: #b2bec3;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .input-lozenge {
+        width: 90%;
+        height: 50px;
+        border: 3px solid var(--text-color);
+        border-radius: 25px;
+        margin-top: -25px;
+        z-index: 5;
+        font-family: var(--font-fun);
+        font-size: 1.5rem;
+        text-align: center;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        outline: none;
+        transition: all 0.3s;
+        text-transform: lowercase;
+    }
+
+    /* --- SECTION D: DIALOGUES --- */
+    .word-bank {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 30px;
+        padding: 15px;
+        background: #fff3cd;
+        border-radius: 15px;
+        border: 2px solid #ffeeba;
+    }
+
+    .bank-item {
+        font-weight: bold;
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 8px 15px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .bank-item:hover { transform: translateY(-2px); }
+
+    .dialogue-grid {
+        display: flex;
+        gap: 20px;
+    }
+
+    .scene-card {
+        flex: 1;
+        border: 2px solid #eee;
+        border-radius: 15px;
+        padding: 10px;
+        position: relative;
+        background: #fff;
+    }
+
+    .scene-img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    /* Bubbles */
+    .bubble {
+        position: absolute;
+        background: white;
+        border: 2px solid var(--text-color);
+        padding: 8px;
+        text-align: center;
+        font-size: 0.9rem;
+        border-radius: 15px;
+        box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Scene 1 Positions */
+    .b-static-1 { top: 15%; left: 5%; border-radius: 20px 20px 0 20px; background: #e3f2fd; cursor: pointer; }
+    .b-input-1 { top: 25%; right: 10%; width: 100px; height: 60px; border-radius: 20px 20px 20px 0; }
+    
+    /* Scene 2 Positions */
+    .b-static-2 { top: 10%; left: 10%; border-radius: 20px 20px 0 20px; background: #e3f2fd; cursor: pointer; }
+    .b-input-2 { top: 25%; right: 5%; width: 110px; height: 70px; border-radius: 20px 20px 20px 0; }
+
+    .bubble-input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        text-align: center;
+        font-family: var(--font-fun);
+        outline: none;
+        resize: none;
+        background: transparent;
+        font-size: 1rem;
+        overflow: hidden;
+    }
+
+    .line-input {
+        width: 90%;
+        margin: 10px auto;
+        display: block;
+        border: none;
+        border-bottom: 2px dashed #aaa;
+        font-family: var(--font-fun);
+        font-size: 1.2rem;
+        text-align: center;
+        outline: none;
+        padding: 5px;
+    }
+
+    /* --- GUMBALL MACHINE --- */
+    .gumball-machine {
+        background: white;
+        padding: 20px;
+        border-radius: 30px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        text-align: center;
+        width: 100%;
+        position: relative;
+    }
+
+    .gm-globe {
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1)),
+                    #dff9fb;
+        border: 4px solid #b2bec3;
+        border-radius: 50%;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    /* Gumballs inside */
+    .ball-inner {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        position: absolute;
+        box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2);
+    }
+
+    .gm-body {
+        width: 160px;
+        height: 140px;
+        background: #ff4757;
+        margin: -20px auto 0;
+        border-radius: 10px 10px 40px 40px;
+        position: relative;
+        z-index: 2;
+        border: 4px solid #c0392b;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gm-knob {
+        width: 60px;
+        height: 20px;
+        background: #dfe4ea;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 3px solid #ced6e0;
+        transition: transform 0.3s;
+    }
+    .gm-knob:active { transform: rotate(180deg); }
+
+    .gm-chute {
+        width: 80px;
+        height: 40px;
+        background: #2f3542;
+        margin-top: 15px;
+        border-radius: 0 0 20px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .drawn-ball {
+        width: 50px;
+        height: 50px;
+        background: #feca57;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+        color: white;
+        text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+        transform: translateY(-100px); /* Hidden initially */
+        transition: transform 0.5s cubic-bezier(1.000, 0.005, 0.245, 1.650);
+    }
+    .drawn-ball.drop { transform: translateY(0); }
+
+    .gm-title {
+        font-family: var(--font-fun);
+        color: #ff4757;
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+    }
+
+    /* --- FEEDBACK STATES --- */
+    .correct {
+        border-color: var(--success) !important;
+        background-color: #e3fcef !important;
+        color: #006266;
+    }
+    .incorrect {
+        border-color: var(--error) !important;
+        background-color: #fff0f0 !important;
+        animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+
+    /* Confetti Canvas */
+    #confetti {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none; z-index: 999;
+    }
+
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- WORKSHEET AREA -->
+<div class="page-container">
+    
+    <!-- SECTION C -->
+    <h2>
+        <div class="letter-badge">C</div>
+        <span>Name the pictures & rewrite the words.</span>
+        <div class="score">/ 2</div>
+    </h2>
+
+    <div class="section-c">
+        <!-- Item 1 -->
+        <div class="globe-card">
+            <div class="globe-arch">
+                <img src="https://i.postimg.cc/wTHWhsYW/Generated-Image-January-27-2026-10-12AM.png" class="globe-img" onclick="speak('Lake')">
+                <div class="clue-text">l _ _ _</div>
+            </div>
+            <input type="text" class="input-lozenge" data-answer="lake" placeholder="type here..." maxlength="4">
+        </div>
+
+        <!-- Item 2 -->
+        <div class="globe-card">
+            <div class="globe-arch">
+                <img src="https://i.postimg.cc/x11tZDCH/Generated-Image-January-27-2026-10-12AM-(1).png" class="globe-img" onclick="speak('Rabbit')">
+                <div class="clue-text">r a _ _ _ _</div>
+            </div>
+            <input type="text" class="input-lozenge" data-answer="rabbit" placeholder="type here..." maxlength="6">
+        </div>
+    </div>
+
+    <!-- SECTION D -->
+    <h2>
+        <div class="letter-badge">D</div>
+        <span>Complete the dialogues.</span>
+        <div class="score">/ 2</div>
+    </h2>
+
+    <div class="word-bank">
+        <div class="bank-item" onclick="speak('Come with me')">🔊 Come with me.</div>
+        <div class="bank-item" onclick="speak('Yes, I am')">🔊 Yes, I am.</div>
+    </div>
+
+    <div class="dialogue-grid">
+        <!-- Dialogue 1 -->
+        <div class="scene-card">
+            <div class="bubble b-static-1" onclick="speak('Are you okay?')">Are you<br>okay? 🔊</div>
+            <div class="bubble b-input-1">
+                <textarea class="bubble-input" data-answer="yes, i am" placeholder="..."></textarea>
+            </div>
+            <img src="https://i.postimg.cc/BbN25b2z/Generated-Image-January-27-2026-10-16AM.png" class="scene-img">
+            <input type="text" class="line-input" data-answer="yes, i am" placeholder="write answer here...">
+        </div>
+
+        <!-- Dialogue 2 -->
+        <div class="scene-card">
+            <div class="bubble b-static-2" onclick="speak('Where is the classroom?')">Where is the<br>classroom? 🔊</div>
+            <div class="bubble b-input-2">
+                <textarea class="bubble-input" data-answer="come with me" placeholder="..."></textarea>
+            </div>
+            <img src="https://i.postimg.cc/SxYzRDtk/Generated-Image-January-27-2026-10-17AM.png" class="scene-img">
+            <input type="text" class="line-input" data-answer="come with me" placeholder="write answer here...">
+        </div>
+    </div>
+
+</div>
+
+<!-- SIDEBAR: GUMBALL MACHINE -->
+<div class="sidebar">
+    <div class="gumball-machine">
+        <div class="gm-title">Lucky 22</div>
+        <div class="gm-globe" id="gm-globe">
+            <!-- JS will fill balls -->
+        </div>
+        <div class="gm-body">
+            <div class="gm-knob" onclick="drawNumber()"></div>
+        </div>
+        <div class="gm-chute">
+            <div class="drawn-ball" id="result-ball">?</div>
+        </div>
+        <p style="color: #636e72; font-size: 0.9rem; margin-top:10px;">Tap knob to play!</p>
+    </div>
+</div>
+
+<script>
+    // --- 1. AUDIO SYSTEM (British English) ---
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'en-GB';
+        msg.rate = 0.9;
+        window.speechSynthesis.speak(msg);
+    }
+
+    function playSound(type) {
+        const audio = new AudioContext();
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.connect(gain);
+        gain.connect(audio.destination);
+
+        if (type === 'win') {
+            // High ping
+            osc.frequency.setValueAtTime(500, audio.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1000, audio.currentTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.5);
+            osc.start();
+            osc.stop(audio.currentTime + 0.5);
+            speakRandomPraise();
+        } else {
+            // Low thud
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, audio.currentTime);
+            osc.frequency.linearRampToValueAtTime(100, audio.currentTime + 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.3);
+            osc.start();
+            osc.stop(audio.currentTime + 0.3);
+            speak("Try again.");
+        }
+    }
+
+    function speakRandomPraise() {
+        const phrases = ["Well done!", "Excellent!", "Superb!", "Good job!"];
+        const text = phrases[Math.floor(Math.random() * phrases.length)];
+        speak(text);
+    }
+
+    // --- 2. INPUT VALIDATION LOGIC ---
+    const inputs = document.querySelectorAll('input, textarea');
+
+    inputs.forEach(input => {
+        // Validation on Input (Instant Feedback)
+        input.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase().replace(/[.,!]/g, "").trim();
+            const ans = e.target.dataset.answer.replace(/[.,!]/g, "");
+
+            // Sync paired inputs (bubble <-> line)
+            syncPairedInputs(e.target);
+
+            // Check correctness
+            if (val === ans) {
+                if (!e.target.classList.contains('correct')) {
+                    markCorrect(e.target);
+                }
+            } else {
+                // Remove correct status if they delete
+                e.target.classList.remove('correct');
+            }
+        });
+
+        // Correction on Blur (If wrong and not empty)
+        input.addEventListener('blur', (e) => {
+            const val = e.target.value.toLowerCase().replace(/[.,!]/g, "").trim();
+            const ans = e.target.dataset.answer.replace(/[.,!]/g, "");
+            
+            if (val.length > 0 && val !== ans) {
+                markIncorrect(e.target);
+            }
+        });
+    });
+
+    function syncPairedInputs(source) {
+        // Find if this is part of scene 1 or 2
+        const parent = source.closest('.scene-card');
+        if (!parent) return;
+        
+        const bubble = parent.querySelector('.bubble-input');
+        const line = parent.querySelector('.line-input');
+        
+        if (source === bubble) line.value = bubble.value;
+        if (source === line) bubble.value = line.value;
+        
+        // Sync classes too
+        if(source.classList.contains('correct')) {
+            bubble.classList.add('correct');
+            line.classList.add('correct');
+        }
+    }
+
+    function markCorrect(el) {
+        el.classList.add('correct');
+        el.classList.remove('incorrect');
+        playSound('win');
+        fireConfetti(el.getBoundingClientRect().left + 50, el.getBoundingClientRect().top);
+        
+        // Sync visual class for paired items
+        const parent = el.closest('.scene-card');
+        if(parent) {
+            parent.querySelectorAll('input, textarea').forEach(i => i.classList.add('correct'));
+        }
+    }
+
+    function markIncorrect(el) {
+        el.classList.add('incorrect');
+        playSound('loss');
+        setTimeout(() => el.classList.remove('incorrect'), 500);
+    }
+
+    // --- 3. GUMBALL MACHINE LOGIC ---
+    const availableNumbers = Array.from({length: 22}, (_, i) => i + 1);
+    const globe = document.getElementById('gm-globe');
+    
+    // Fill globe with colorful balls initially
+    for(let i=0; i<15; i++) {
+        let b = document.createElement('div');
+        b.className = 'ball-inner';
+        b.style.background = getRandomColor();
+        b.style.left = Math.random() * 160 + 'px';
+        b.style.top = Math.random() * 120 + 40 + 'px';
+        globe.appendChild(b);
+    }
+
+    function getRandomColor() {
+        const cols = ['#ff7675', '#74b9ff', '#55efc4', '#ffeaa7', '#a29bfe'];
+        return cols[Math.floor(Math.random() * cols.length)];
+    }
+
+    function drawNumber() {
+        const ballDisplay = document.getElementById('result-ball');
+        const knob = document.querySelector('.gm-knob');
+        
+        // Animate knob
+        knob.style.transform = "rotate(180deg)";
+        setTimeout(() => knob.style.transform = "rotate(0deg)", 300);
+
+        if (availableNumbers.length === 0) {
+            speak("All numbers drawn!");
+            ballDisplay.innerText = "End";
+            ballDisplay.classList.add('drop');
+            return;
+        }
+
+        // Random pick
+        const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+        const number = availableNumbers[randomIndex];
+        availableNumbers.splice(randomIndex, 1); // Remove to avoid repeat
+
+        // Reset Ball Animation
+        ballDisplay.classList.remove('drop');
+        
+        // Play Sound
+        speak("Number " + number);
+
+        setTimeout(() => {
+            ballDisplay.innerText = number;
+            ballDisplay.style.background = getRandomColor();
+            ballDisplay.classList.add('drop');
+        }, 300);
+    }
+
+    // --- 4. CONFETTI EFFECT ---
+    function fireConfetti(x, y) {
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const p = [];
+        for(let i=0; i<30; i++) {
+            p.push({
+                x: x, y: y,
+                dx: (Math.random()-0.5)*10,
+                dy: (Math.random()-1)*10,
+                c: getRandomColor(),
+                life: 50
+            });
+        }
+
+        function step() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            let alive = false;
+            p.forEach(pt => {
+                if(pt.life > 0) {
+                    alive = true;
+                    pt.x += pt.dx;
+                    pt.y += pt.dy;
+                    pt.dy += 0.5; // gravity
+                    pt.life--;
+                    ctx.fillStyle = pt.c;
+                    ctx.fillRect(pt.x, pt.y, 8, 8);
+                }
+            });
+            if(alive) requestAnimationFrame(step);
+        }
+        step();
+    }
+</script>
+
+</body>
+</html>
